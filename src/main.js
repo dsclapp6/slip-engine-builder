@@ -29,7 +29,7 @@ const fallback = () => {
   if (config) refresh();
 };
 try {
-  engine = createEngine(el('display'), undefined, fallback);
+  engine = createEngine(el('display'), undefined, fallback) ?? engine;
 } catch {
   fallback();
 }
