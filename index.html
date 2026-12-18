@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Slip · Engine Builder</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <header>
+      <h1><i>SLIP</i> Engine Builder</h1>
+      <button id="reset">Reset build</button>
+    </header>
+    <main>
+      <aside>
+        <h2>Engine</h2>
+        <label class="base">Start with<select id="preset"></select></label>
+        <div id="fields"></div>
+      </aside>
+      <section>
+        <div class="stage">
+          <div id="display"></div>
+          <div id="modes">
+            <button data-mode="cutaway" aria-pressed="true">Cutaway</button
+            ><button data-mode="assembled">Assembled</button
+            ><button data-mode="exploded">Exploded</button
+            ><button data-mode="internals">Internals</button>
+          </div>
+          <div id="note">Drag to rotate · Scroll to zoom</div>
+        </div>
+        <div class="playback">
+          <button id="motion">Pause</button
+          ><input
+            type="range"
+            aria-label="Engine speed"
+            id="rpm"
+            step="50"
+            min="1000"
+            value="3500"
+            max="7000"
+          /><output for="rpm" id="speed"></output>
+        </div>
+        <div class="results">
+          <div>
+            <h2>Full throttle</h2>
+            <div id="numbers"></div>
+          </div>
+          <div class="dyno">
+            <div class="key">Power (hp) <span>Torque (Nm)</span></div>
+            <svg
+              viewBox="0 0 540 165"
+              role="img"
+              aria-label="Estimated horsepower and torque against engine speed"
+              id="chart"
+            ></svg>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer>Simulated estimates · Playback at 2% speed</footer>
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>
